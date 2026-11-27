@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tool output
+out/
+report.json
+report.*.html
+report.*.png
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,19 @@
+{
+  "policy_pages": 30,
+  "coverage": {
+    "rules": 12,
+    "llm_only": 8,
+    "not_checkable": 5,
+    "partial": 2,
+    "heuristic": 1,
+    "missing": 2
+  },
+  "lexicon_groups": 9,
+  "lexicon_terms": 141,
+  "topics": 15,
+  "topic_keywords": 224,
+  "hashtags": 96,
+  "hook_templates": 51,
+  "caption_patterns": 5,
+  "best_practices": 16
+}

@@ -1,0 +1,622 @@
+{
+ "version": "2026-11-27",
+ "note": "Authored keyword sets and hashtag suggestions. Hashtag popularity is NOT measured: these are plausible tags, not trending data. Verify reach in Facebook search.",
+ "topics": {
+  "family_comedy": {
+   "keywords_ar": [
+    "مراتي",
+    "جوزي",
+    "البيت",
+    "العيال",
+    "حماتي",
+    "الجواز",
+    "مفروس",
+    "زوج",
+    "زوجة",
+    "اكل",
+    "فاتورة"
+   ],
+   "keywords_en": [
+    "wife",
+    "husband",
+    "marriage",
+    "family",
+    "in-laws",
+    "kids"
+   ],
+   "hashtags_ar": [
+    "#يوميات_زوج_مفروس",
+    "#كوميديا",
+    "#مصر",
+    "#ضحك",
+    "#اسرة"
+   ],
+   "hashtags_en": [
+    "#comedy",
+    "#marriage",
+    "#family",
+    "#egypt"
+   ],
+   "hooks": [
+    {
+     "ar": "مراتي قالتلي «أنا مش زعلانة»… وهنا بدأت الكارثة.",
+     "en": "My wife said 'I'm not upset'... and the disaster began."
+    },
+    {
+     "ar": "أصعب سؤال في الجواز: «هنتغدى إيه؟»",
+     "en": "The hardest marriage question: 'what's for lunch?'"
+    }
+   ]
+  },
+  "food": {
+   "keywords_ar": [
+    "اكل",
+    "طبخ",
+    "وصفة",
+    "مطعم",
+    "كشري",
+    "فطار",
+    "غدا",
+    "حلويات",
+    "طعمية",
+    "فراخ"
+   ],
+   "keywords_en": [
+    "food",
+    "recipe",
+    "cooking",
+    "restaurant",
+    "dessert",
+    "breakfast"
+   ],
+   "hashtags_ar": [
+    "#اكل_مصري",
+    "#وصفات",
+    "#طبخ",
+    "#مطاعم_مصر"
+   ],
+   "hashtags_en": [
+    "#food",
+    "#recipe",
+    "#egyptianfood"
+   ],
+   "hooks": [
+    {
+     "ar": "وصفة بـ٣ مكونات بس وهتبهرك.",
+     "en": "A 3-ingredient recipe that will impress you."
+    },
+    {
+     "ar": "الغلطة اللي بتبوّظ الأكل في كل بيت.",
+     "en": "The mistake that ruins food in every home."
+    }
+   ]
+  },
+  "tech_ai": {
+   "keywords_ar": [
+    "ذكاء اصطناعي",
+    "تطبيق",
+    "موبايل",
+    "برمجة",
+    "كمبيوتر",
+    "شات",
+    "اندرويد",
+    "ايفون",
+    "تقنية",
+    "ويندوز"
+   ],
+   "keywords_en": [
+    "ai",
+    "app",
+    "phone",
+    "coding",
+    "software",
+    "android",
+    "iphone",
+    "tech"
+   ],
+   "hashtags_ar": [
+    "#ذكاء_اصطناعي",
+    "#تقنية",
+    "#تكنولوجيا",
+    "#برمجة"
+   ],
+   "hashtags_en": [
+    "#ai",
+    "#tech",
+    "#coding"
+   ],
+   "hooks": [
+    {
+     "ar": "أداة ذكاء اصطناعي ببلاش هتوفرلك ساعات.",
+     "en": "A free AI tool that will save you hours."
+    },
+    {
+     "ar": "جربت الذكاء الاصطناعي في شغلي… والنتيجة صدمتني.",
+     "en": "I tried AI at work and the result shocked me."
+    }
+   ]
+  },
+  "football": {
+   "keywords_ar": [
+    "كورة",
+    "ماتش",
+    "الاهلي",
+    "الزمالك",
+    "هدف",
+    "منتخب",
+    "صلاح",
+    "دوري",
+    "مباراة"
+   ],
+   "keywords_en": [
+    "football",
+    "match",
+    "goal",
+    "league",
+    "salah",
+    "world cup"
+   ],
+   "hashtags_ar": [
+    "#كورة",
+    "#الدوري_المصري",
+    "#منتخب_مصر",
+    "#محمد_صلاح"
+   ],
+   "hashtags_en": [
+    "#football",
+    "#egypt",
+    "#salah"
+   ],
+   "hooks": [
+    {
+     "ar": "اللقطة اللي الحكم مشافهاش…",
+     "en": "The moment the referee missed..."
+    },
+    {
+     "ar": "ماتش النهاردة محتاج أعصاب حديد.",
+     "en": "Today's match needs nerves of steel."
+    }
+   ]
+  },
+  "religion_ramadan": {
+   "keywords_ar": [
+    "رمضان",
+    "دعاء",
+    "صلاة",
+    "قرآن",
+    "عيد",
+    "جمعة",
+    "حج",
+    "عمرة",
+    "سحور",
+    "افطار"
+   ],
+   "keywords_en": [
+    "ramadan",
+    "prayer",
+    "quran",
+    "eid",
+    "dua"
+   ],
+   "hashtags_ar": [
+    "#رمضان",
+    "#دعاء",
+    "#جمعة_مباركة",
+    "#اسلاميات"
+   ],
+   "hashtags_en": [
+    "#ramadan",
+    "#eid"
+   ],
+   "hooks": [
+    {
+     "ar": "دعاء قبل ما تنام.",
+     "en": "A dua before you sleep."
+    },
+    {
+     "ar": "حاجة بسيطة تغيّر يومك في رمضان.",
+     "en": "One simple thing that changes your Ramadan day."
+    }
+   ]
+  },
+  "business_money": {
+   "keywords_ar": [
+    "فلوس",
+    "شغل",
+    "مشروع",
+    "تجارة",
+    "استثمار",
+    "راتب",
+    "دخل",
+    "اسعار",
+    "غلا",
+    "توفير",
+    "ربح"
+   ],
+   "keywords_en": [
+    "money",
+    "business",
+    "income",
+    "investing",
+    "salary",
+    "savings",
+    "startup"
+   ],
+   "hashtags_ar": [
+    "#مشاريع",
+    "#ريادة_اعمال",
+    "#توفير",
+    "#اقتصاد"
+   ],
+   "hashtags_en": [
+    "#business",
+    "#money",
+    "#startup"
+   ],
+   "hooks": [
+    {
+     "ar": "٣ مصاريف بتاكل مرتبك من غير ما تحس.",
+     "en": "3 expenses eating your salary without you noticing."
+    },
+    {
+     "ar": "مشروع صغير بدأ بـ٥٠٠٠ جنيه…",
+     "en": "A small project that started with 5,000 EGP..."
+    }
+   ]
+  },
+  "motivation": {
+   "keywords_ar": [
+    "نجاح",
+    "حلم",
+    "هدف",
+    "عادة",
+    "تحفيز",
+    "ثقة",
+    "فشل",
+    "اصرار"
+   ],
+   "keywords_en": [
+    "success",
+    "goal",
+    "habit",
+    "motivation",
+    "discipline",
+    "mindset"
+   ],
+   "hashtags_ar": [
+    "#تحفيز",
+    "#تطوير_الذات",
+    "#نجاح"
+   ],
+   "hashtags_en": [
+    "#motivation",
+    "#mindset"
+   ],
+   "hooks": [
+    {
+     "ar": "عادة صغيرة غيّرت حياتي.",
+     "en": "One small habit changed my life."
+    },
+    {
+     "ar": "وقفت أقول «بكرة»… وده اللي حصل.",
+     "en": "I stopped saying 'tomorrow'... here is what happened."
+    }
+   ]
+  },
+  "travel": {
+   "keywords_ar": [
+    "سفر",
+    "رحلة",
+    "سياحة",
+    "شرم",
+    "الغردقة",
+    "اسكندرية",
+    "دهب",
+    "اقصر",
+    "اسوان",
+    "فندق"
+   ],
+   "keywords_en": [
+    "travel",
+    "trip",
+    "hotel",
+    "beach",
+    "vacation",
+    "tourism"
+   ],
+   "hashtags_ar": [
+    "#سفر",
+    "#سياحة_مصر",
+    "#رحلات",
+    "#اسكندرية"
+   ],
+   "hashtags_en": [
+    "#travel",
+    "#egypt",
+    "#visitegypt"
+   ],
+   "hooks": [
+    {
+     "ar": "مكان في مصر لسه ماحدش بيعرفه.",
+     "en": "A place in Egypt few people know."
+    },
+    {
+     "ar": "رحلة بأقل من ٢٠٠٠ جنيه، إزاي؟",
+     "en": "A trip under 2,000 EGP, how?"
+    }
+   ]
+  },
+  "beauty_fashion": {
+   "keywords_ar": [
+    "مكياج",
+    "شعر",
+    "بشرة",
+    "موضة",
+    "لبس",
+    "عطر",
+    "ستايل",
+    "حجاب"
+   ],
+   "keywords_en": [
+    "makeup",
+    "skincare",
+    "fashion",
+    "style",
+    "outfit",
+    "hair"
+   ],
+   "hashtags_ar": [
+    "#موضة",
+    "#مكياج",
+    "#عناية_بالبشرة",
+    "#ستايل"
+   ],
+   "hashtags_en": [
+    "#fashion",
+    "#skincare",
+    "#style"
+   ],
+   "hooks": [
+    {
+     "ar": "غلطة في العناية بالبشرة بنعملها كلنا.",
+     "en": "A skincare mistake we all make."
+    },
+    {
+     "ar": "لبس شيك بأقل من ٥٠٠ جنيه.",
+     "en": "A chic outfit under 500 EGP."
+    }
+   ]
+  },
+  "health_fitness": {
+   "keywords_ar": [
+    "رياضة",
+    "جيم",
+    "دايت",
+    "صحة",
+    "نوم",
+    "وزن",
+    "تمارين",
+    "مشي"
+   ],
+   "keywords_en": [
+    "fitness",
+    "gym",
+    "diet",
+    "health",
+    "sleep",
+    "workout",
+    "weight"
+   ],
+   "hashtags_ar": [
+    "#لياقة",
+    "#صحة",
+    "#رياضة",
+    "#نمط_حياة_صحي"
+   ],
+   "hashtags_en": [
+    "#fitness",
+    "#health",
+    "#workout"
+   ],
+   "hooks": [
+    {
+     "ar": "١٠ دقايق في اليوم بتفرق.",
+     "en": "10 minutes a day makes a difference."
+    },
+    {
+     "ar": "غلطة في الجيم بتأخرك شهور.",
+     "en": "A gym mistake that costs you months."
+    }
+   ]
+  },
+  "education": {
+   "keywords_ar": [
+    "مذاكرة",
+    "امتحان",
+    "مدرسة",
+    "جامعة",
+    "تعليم",
+    "ثانوية",
+    "درس",
+    "شرح",
+    "طلاب"
+   ],
+   "keywords_en": [
+    "study",
+    "exam",
+    "school",
+    "university",
+    "learning",
+    "students"
+   ],
+   "hashtags_ar": [
+    "#تعليم",
+    "#مذاكرة",
+    "#الثانوية_العامة",
+    "#طلاب"
+   ],
+   "hashtags_en": [
+    "#study",
+    "#education"
+   ],
+   "hooks": [
+    {
+     "ar": "طريقة مذاكرة بتخلي المعلومة تثبت.",
+     "en": "A study method that makes it stick."
+    },
+    {
+     "ar": "قبل الامتحان بيوم: اعمل كده.",
+     "en": "The day before the exam: do this."
+    }
+   ]
+  },
+  "parenting": {
+   "keywords_ar": [
+    "طفل",
+    "ابني",
+    "بنتي",
+    "تربية",
+    "مدرسة",
+    "اولاد",
+    "حضانة",
+    "ماما",
+    "بابا"
+   ],
+   "keywords_en": [
+    "child",
+    "kids",
+    "parenting",
+    "toddler",
+    "mom",
+    "dad"
+   ],
+   "hashtags_ar": [
+    "#تربية",
+    "#اطفال",
+    "#امومة",
+    "#اسرة"
+   ],
+   "hashtags_en": [
+    "#parenting",
+    "#kids"
+   ],
+   "hooks": [
+    {
+     "ar": "ابني قالي جملة خلتني أسكت.",
+     "en": "My son said something that left me speechless."
+    },
+    {
+     "ar": "جملة ماتقولهاش لطفلك.",
+     "en": "A sentence never to say to your child."
+    }
+   ]
+  },
+  "cars": {
+   "keywords_ar": [
+    "عربية",
+    "سيارة",
+    "موتور",
+    "بنزين",
+    "سواقة",
+    "ميكانيكي",
+    "زيرو",
+    "مستعملة"
+   ],
+   "keywords_en": [
+    "car",
+    "driving",
+    "engine",
+    "fuel",
+    "used car"
+   ],
+   "hashtags_ar": [
+    "#سيارات",
+    "#عربيات",
+    "#سوق_السيارات"
+   ],
+   "hashtags_en": [
+    "#cars",
+    "#driving"
+   ],
+   "hooks": [
+    {
+     "ar": "غلطة بتبوّظ العربية وإنت مش واخد بالك.",
+     "en": "A mistake that wrecks your car unnoticed."
+    },
+    {
+     "ar": "قبل ما تشتري مستعملة: افحص ده.",
+     "en": "Before buying used: check this."
+    }
+   ]
+  },
+  "gaming": {
+   "keywords_ar": [
+    "لعبة",
+    "بلايستيشن",
+    "ببجي",
+    "فورتنايت",
+    "جيمر",
+    "جيمنج"
+   ],
+   "keywords_en": [
+    "game",
+    "gaming",
+    "playstation",
+    "pubg",
+    "fortnite",
+    "gamer"
+   ],
+   "hashtags_ar": [
+    "#جيمنج",
+    "#العاب",
+    "#بلايستيشن"
+   ],
+   "hashtags_en": [
+    "#gaming",
+    "#gamer"
+   ],
+   "hooks": [
+    {
+     "ar": "اللقطة اللي قلبت الماتش.",
+     "en": "The play that flipped the match."
+    },
+    {
+     "ar": "إعداد واحد غيّر لعبي كله.",
+     "en": "One setting that changed my gameplay."
+    }
+   ]
+  },
+  "news_social": {
+   "keywords_ar": [
+    "ترند",
+    "خبر",
+    "مصر",
+    "الناس",
+    "السوشيال",
+    "فيروسي",
+    "حدث"
+   ],
+   "keywords_en": [
+    "trend",
+    "news",
+    "viral",
+    "social media"
+   ],
+   "hashtags_ar": [
+    "#ترند",
+    "#مصر",
+    "#السوشيال_ميديا"
+   ],
+   "hashtags_en": [
+    "#trending",
+    "#egypt"
+   ],
+   "hooks": [
+    {
+     "ar": "الترند ده ليه الكل بيتكلم فيه؟",
+     "en": "Why is everyone talking about this trend?"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "pack": "facebook",
+ "pinned_on": "2026-11-27",
+ "disclaimer_en": "This pack lists published Meta pages that the checks map to. Checks are heuristics, not Meta's classifiers. Meta may change policies at any time. Re-check the linked page before relying on a rule.",
+ "disclaimer_ar": "الملف ده بيربط كل فحص بصفحة منشورة من ميتا. الفحوصات تقديرية مش هي نظام فيسبوك الفعلي. ميتا بتغير السياسات، راجع الرابط قبل ما تعتمد على قاعدة.",
+ "policies": {
+  "spam": {
+   "name_en": "Spam",
+   "name_ar": "السبام وطلب التفاعل",
+   "source_url": "https://transparency.meta.com/policies/community-standards/spam",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Jun 26, 2024",
+   "coverage": "rules",
+   "coverage_note": "engagement-bait phrases, excess punctuation"
+  },
+  "crime": {
+   "name_en": "Coordinating Harm and Promoting Crime",
+   "name_ar": "التنسيق للأذى والترويج للجريمة",
+   "source_url": "https://transparency.meta.com/policies/community-standards/coordinating-harm-promoting-crime",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Sep 2, 2026",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "dangerous_orgs": {
+   "name_en": "Dangerous Organizations and Individuals",
+   "name_ar": "المنظمات والأفراد الخطرون",
+   "source_url": "https://transparency.meta.com/policies/community-standards/dangerous-individuals-organizations",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Mar 19, 2026",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "fraud": {
+   "name_en": "Prohibited Commercial Practices (fraud and scams)",
+   "name_ar": "الممارسات التجارية الممنوعة والنصب",
+   "source_url": "https://transparency.meta.com/policies/community-standards/fraud-scams",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Oct 29, 2026",
+   "coverage": "rules",
+   "coverage_note": "scam and money-claim phrases"
+  },
+  "restricted_goods": {
+   "name_en": "Restricted Goods and Services",
+   "name_ar": "السلع والخدمات المقيّدة",
+   "source_url": "https://transparency.meta.com/policies/community-standards/restricted-goods-services",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Sep 10, 2026",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "violence": {
+   "name_en": "Violence and Incitement",
+   "name_ar": "العنف والتحريض",
+   "source_url": "https://transparency.meta.com/policies/community-standards/violence-incitement",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Sep 28, 2024",
+   "coverage": "rules",
+   "coverage_note": "threat phrases (Arabic and English)"
+  },
+  "adult_exploitation": {
+   "name_en": "Adult Sexual Exploitation",
+   "name_ar": "الاستغلال الجنسي للبالغين",
+   "source_url": "https://transparency.meta.com/policies/community-standards/adult-sexual-exploitation",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Mar 4, 2026",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "bullying": {
+   "name_en": "Bullying and Harassment",
+   "name_ar": "التنمر والتحرش",
+   "source_url": "https://transparency.meta.com/policies/community-standards/bullying-harassment",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Oct 29, 2026",
+   "coverage": "rules",
+   "coverage_note": "profanity and insult lexicon, fiction caveat"
+  },
+  "child_safety": {
+   "name_en": "Child Sexual Exploitation, Abuse, and Nudity",
+   "name_ar": "استغلال الأطفال",
+   "source_url": "https://transparency.meta.com/policies/community-standards/child-sexual-exploitation-abuse-nudity",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Jul 31, 2025",
+   "coverage": "not_checkable",
+   "coverage_note": "Never build classifiers for this; use platform tools and report"
+  },
+  "human_exploitation": {
+   "name_en": "Human Exploitation",
+   "name_ar": "الاستغلال البشري (الاتجار)",
+   "source_url": "https://transparency.meta.com/policies/community-standards/human-exploitation",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Sep 19, 2025",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "self_harm": {
+   "name_en": "Suicide and Self-Injury",
+   "name_ar": "الانتحار وإيذاء النفس",
+   "source_url": "https://transparency.meta.com/policies/community-standards/suicide-self-injury",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Oct 29, 2026",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "nudity": {
+   "name_en": "Adult Nudity and Sexual Activity",
+   "name_ar": "العري والنشاط الجنسي",
+   "source_url": "https://transparency.meta.com/policies/community-standards/adult-nudity-sexual-activity",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Aug 28, 2025",
+   "coverage": "rules",
+   "coverage_note": "explicit text terms only; images need a model"
+  },
+  "sexual_solicitation": {
+   "name_en": "Adult Sexual Solicitation and Sexually Explicit Language",
+   "name_ar": "الإغراء الجنسي والألفاظ الصريحة",
+   "source_url": "https://transparency.meta.com/policies/community-standards/sexual-solicitation",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "May 14, 2025",
+   "coverage": "rules",
+   "coverage_note": "explicit term lexicon"
+  },
+  "hate": {
+   "name_en": "Hateful Conduct",
+   "name_ar": "خطاب الكراهية",
+   "source_url": "https://transparency.meta.com/policies/community-standards/hate-speech",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Jan 8, 2025",
+   "coverage": "rules",
+   "coverage_note": "small slur lexicon"
+  },
+  "privacy": {
+   "name_en": "Privacy Violations",
+   "name_ar": "انتهاك الخصوصية",
+   "source_url": "https://transparency.meta.com/policies/community-standards/privacy-violations",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Apr 30, 2026",
+   "coverage": "rules",
+   "coverage_note": "IDs, cards, phone, email patterns"
+  },
+  "graphic": {
+   "name_en": "Violent and Graphic Content",
+   "name_ar": "المحتوى العنيف والمصوّر",
+   "source_url": "https://transparency.meta.com/policies/community-standards/violent-graphic-content",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Aug 28, 2026",
+   "coverage": "llm_only",
+   "coverage_note": "images and video need a vision model"
+  },
+  "account_integrity": {
+   "name_en": "Account Integrity",
+   "name_ar": "سلامة الحساب",
+   "source_url": "https://transparency.meta.com/policies/community-standards/account-integrity",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "May 28, 2026",
+   "coverage": "not_checkable",
+   "coverage_note": "account-level behavior"
+  },
+  "cyber": {
+   "name_en": "Cybersecurity",
+   "name_ar": "الأمن السيبراني",
+   "source_url": "https://transparency.meta.com/policies/community-standards/cybersecurity",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Jun 26, 2025",
+   "coverage": "not_checkable",
+   "coverage_note": "account/link behavior"
+  },
+  "inauthentic": {
+   "name_en": "Inauthentic Behavior",
+   "name_ar": "السلوك غير الأصيل",
+   "source_url": "https://transparency.meta.com/policies/community-standards/inauthentic-behavior",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Dec 11, 2025",
+   "coverage": "not_checkable",
+   "coverage_note": "account-level; engagement bait covered under spam"
+  },
+  "memorialization": {
+   "name_en": "Memorialization",
+   "name_ar": "حسابات التخليد",
+   "source_url": "https://transparency.meta.com/policies/community-standards/memorialization",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Nov 23, 2022",
+   "coverage": "not_checkable",
+   "coverage_note": "account-level"
+  },
+  "misinfo": {
+   "name_en": "Misinformation",
+   "name_ar": "المعلومات المضللة",
+   "source_url": "https://transparency.meta.com/policies/community-standards/misinformation",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Apr 7, 2025",
+   "coverage": "rules",
+   "coverage_note": "absolute health claims only; fact-checking is out of scope"
+  },
+  "ip": {
+   "name_en": "Third-Party Intellectual Property Infringement",
+   "name_ar": "حقوق الملكية الفكرية",
+   "source_url": "https://transparency.meta.com/policies/community-standards/third-party-intellectual-property-infringement",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Aug 26, 2024",
+   "coverage": "partial",
+   "coverage_note": "only repeats of your own history; cannot see music/clip rights"
+  },
+  "minors": {
+   "name_en": "Additional Protection of Minors",
+   "name_ar": "حماية إضافية للقُصّر",
+   "source_url": "https://transparency.meta.com/policies/community-standards/additional-protection-minors",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "Nov 19, 2020",
+   "coverage": "llm_only",
+   "coverage_note": ""
+  },
+  "ai_label": {
+   "name_en": "AI info labels",
+   "name_ar": "علامة محتوى الذكاء الاصطناعي",
+   "source_url": "https://transparency.meta.com/en-us/governance/tracking-impact/labeling-ai-content",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "n/a",
+   "coverage": "rules",
+   "coverage_note": "file markers + your declaration"
+  },
+  "originality": {
+   "name_en": "Originality and unoriginal content",
+   "name_ar": "الأصالة والمحتوى المعاد نشره",
+   "source_url": "https://www.theverge.com/news/707244/facebook-meta-stolen-reposted-content",
+   "verified_page_opened": false,
+   "kind": "news",
+   "note": "Secondary source (July 2025 news). Meta's own monetization policy page is NOT pinned yet. Add it before treating this as a rule.",
+   "page_date": "Jul 2025 (news)",
+   "coverage": "partial",
+   "coverage_note": "your own history only"
+  },
+  "best_practice": {
+   "name_en": "Creator best practice (not a Meta rule)",
+   "name_ar": "أفضل الممارسات (مش قاعدة من ميتا)",
+   "source_url": "https://transparency.meta.com/policies",
+   "verified_page_opened": false,
+   "kind": "heuristic",
+   "note": "Rules of thumb. Meta publishes no hard thresholds for these.",
+   "page_date": "n/a",
+   "coverage": "heuristic",
+   "coverage_note": "rules of thumb"
+  },
+  "tech_spec": {
+   "name_en": "Format and quality guidance",
+   "name_ar": "إرشادات الصيغة والجودة",
+   "source_url": "https://launchvideomaker.com/us/specs/facebook-reels/",
+   "verified_page_opened": false,
+   "kind": "secondary",
+   "note": "Secondary summary of Meta specs. Meta recommends vertical 1080p mp4 for organic Reels. The 14/35/6 safe zone comes from the Ads Guide, so treat it as guidance for organic content.",
+   "page_date": "Nov 2026 (secondary)",
+   "coverage": "rules",
+   "coverage_note": "measured with ffmpeg/Pillow"
+  },
+  "engagement_bait": {
+   "name_en": "Engagement Bait (ranking guideline)",
+   "name_ar": "طلب التفاعل (إرشاد الترتيب)",
+   "source_url": "https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/",
+   "verified_page_opened": true,
+   "kind": "policy",
+   "page_date": "n/a",
+   "coverage": "rules",
+   "coverage_note": "phrase list"
+  },
+  "monetization": {
+   "name_en": "Content Monetization Policies",
+   "name_ar": "سياسات تحقيق الدخل",
+   "source_url": "https://transparency.meta.com/policies",
+   "verified_page_opened": false,
+   "kind": "missing",
+   "page_date": "not pinned",
+   "coverage": "missing",
+   "coverage_note": "Meta's own monetization page was not found during the build; add it before claiming monetization rules."
+  },
+  "recommendation": {
+   "name_en": "Recommendation guidelines (Feed ranking)",
+   "name_ar": "إرشادات التوصية",
+   "source_url": "https://transparency.meta.com/policies",
+   "verified_page_opened": false,
+   "kind": "missing",
+   "page_date": "not pinned",
+   "coverage": "missing",
+   "coverage_note": "Not covered in v1."
+  }
+ },
+ "pack_version": "0.1.0"
+}

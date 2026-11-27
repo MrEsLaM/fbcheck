@@ -1,0 +1,133 @@
+{
+ "version": "2026-11-27",
+ "entries": [
+  {
+   "id": "hook_first_line",
+   "rule_en": "Hook in the first line",
+   "rule_ar": "هوك في أول سطر",
+   "why": "Only the start of a caption shows before See more.",
+   "checked_by": "bp.hook_weak / bp.hook_long",
+   "basis": "heuristic"
+  },
+  {
+   "id": "hook_first_seconds",
+   "rule_en": "Grab attention in the first 1-3 seconds",
+   "rule_ar": "شد الانتباه في أول 1-3 ثواني",
+   "why": "Viewers decide quickly whether to keep watching.",
+   "checked_by": "q.black_start",
+   "basis": "heuristic"
+  },
+  {
+   "id": "caption_length",
+   "rule_en": "Caption 100-400 chars for feed, shorter for reels",
+   "rule_ar": "طول الكابشن",
+   "why": "Readability; your page rule is 100-400.",
+   "checked_by": "bp.caption_long / bp.caption_short",
+   "basis": "heuristic"
+  },
+  {
+   "id": "hashtags_1_5",
+   "rule_en": "1 to 5 relevant hashtags, 1 signature hashtag",
+   "rule_ar": "من 1 لـ 5 هاشتاجات، واحد ثابت",
+   "why": "Many hashtags look spammy; no hard Meta limit published.",
+   "checked_by": "bp.hashtags_many / bp.hashtags_none / bp.hashtag_required",
+   "basis": "heuristic"
+  },
+  {
+   "id": "question_cta",
+   "rule_en": "End with a genuine question",
+   "rule_ar": "اختم بسؤال حقيقي",
+   "why": "Invites organic comments without engagement bait.",
+   "checked_by": "bp.no_question",
+   "basis": "heuristic"
+  },
+  {
+   "id": "no_engagement_bait",
+   "rule_en": "Do not demand likes, shares, tags",
+   "rule_ar": "ماتطلبش لايك أو شير",
+   "why": "Meta lowers distribution of engagement bait.",
+   "checked_by": "spam.engagement_bait",
+   "basis": "policy"
+  },
+  {
+   "id": "vertical_reels",
+   "rule_en": "Reels vertical 9:16, 1080x1920",
+   "rule_ar": "ريلز عمودي 9:16",
+   "why": "Meta recommends vertical 1080p for organic Reels.",
+   "checked_by": "q.aspect / q.res",
+   "basis": "secondary-source"
+  },
+  {
+   "id": "feed_4_5",
+   "rule_en": "Feed images 4:5 or 1:1",
+   "rule_ar": "صور الفيد 4:5 أو 1:1",
+   "why": "Fills more of the phone screen.",
+   "checked_by": "q.aspect",
+   "basis": "secondary-source"
+  },
+  {
+   "id": "mp4_h264",
+   "rule_en": "Upload MP4 (H.264 + AAC)",
+   "rule_ar": "ارفع MP4",
+   "why": "Meta recommends MP4.",
+   "checked_by": "q.codec",
+   "basis": "secondary-source"
+  },
+  {
+   "id": "captions_burned",
+   "rule_en": "Burn in captions",
+   "rule_ar": "ترجمة مدمجة",
+   "why": "Many viewers watch muted.",
+   "checked_by": "q.subs",
+   "basis": "heuristic"
+  },
+  {
+   "id": "loudness",
+   "rule_en": "Loudness about -16 to -12 LUFS, peak below -1 dB",
+   "rule_ar": "مستوى الصوت",
+   "why": "Avoids too quiet or clipped audio.",
+   "checked_by": "q.quiet / q.loud",
+   "basis": "heuristic"
+  },
+  {
+   "id": "safe_zone",
+   "rule_en": "Keep text out of top 14%, bottom 35%, 6% sides on vertical video",
+   "rule_ar": "المنطقة الآمنة",
+   "why": "UI buttons cover those areas (Ads Guide values).",
+   "checked_by": "q.safe_zone",
+   "basis": "secondary-source"
+  },
+  {
+   "id": "originality",
+   "rule_en": "Add your own take; do not repost",
+   "rule_ar": "أصالة المحتوى",
+   "why": "Meta reduces reach and monetization for unoriginal content.",
+   "checked_by": "orig.*",
+   "basis": "news-source"
+  },
+  {
+   "id": "ai_disclosure",
+   "rule_en": "Disclose realistic AI video/audio",
+   "rule_ar": "إفصاح الذكاء الاصطناعي",
+   "why": "Meta AI info labels.",
+   "checked_by": "ai.*",
+   "basis": "policy"
+  },
+  {
+   "id": "no_pii",
+   "rule_en": "Never show IDs, cards, others' phone numbers",
+   "rule_ar": "بيانات شخصية",
+   "why": "Privacy policy.",
+   "checked_by": "privacy.*",
+   "basis": "policy"
+  },
+  {
+   "id": "fiction_label",
+   "rule_en": "Make clear that satire targets a fictional character",
+   "rule_ar": "وضّح إن السخرية على شخصية خيالية",
+   "why": "Reduces bullying misreads.",
+   "checked_by": "bullying.insult",
+   "basis": "heuristic"
+  }
+ ]
+}

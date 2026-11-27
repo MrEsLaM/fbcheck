@@ -1,0 +1,15 @@
+[project]
+name = "fbcheck"
+version = "0.1.0"
+description = "Local-first pre-publish risk checker for Facebook content (Arabic + English). Advisory only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["Pillow>=9"]
+[project.scripts]
+fbcheck = "fbcheck.cli:main"
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.package-data]
+fbcheck = ["data/*.json"]

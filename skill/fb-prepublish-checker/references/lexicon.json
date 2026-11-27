@@ -1,0 +1,35 @@
+{
+  "profanity_red": {
+    "ar": ["شرموط", "شرموطة", "عرص", "متناك", "منيوك", "خول", "ابن المتناكة", "ابن الكلب", "كسمك", "كس امك", "زب", "طيز"],
+    "en": ["fuck", "fucking", "shit", "bitch", "asshole", "cunt", "motherfucker"]
+  },
+  "insult_yellow": {
+    "ar": ["غبي", "حمار", "كلب", "حيوان", "ابن الحرام", "زبالة", "تافه", "معفن"],
+    "en": ["idiot", "stupid", "moron", "dumb", "loser", "ugly"]
+  },
+  "slur_red": {"en": ["nigger", "faggot", "retard"], "ar": ["يا زنجي", "يا عبد"]},
+  "violence_red": {
+    "ar": ["هقتلك", "هموتك", "هدبحك", "اقتلوه", "اقتلوهم", "يتقتل", "هفجر", "هحرقك"],
+    "en": ["kill you", "i will kill", "i'll kill", "kill him", "kill them", "bomb the", "shoot up"]
+  },
+  "engagement_bait": {
+    "ar": ["شير علشان", "شير عشان", "شير لو", "لايك لو", "لايك علشان", "علق بكلمة", "اكتب امين", "اكتب آمين", "علق بـ", "منشن صاحبك", "اعمل منشن", "تاج لصاحبك", "شير للكل", "اضغط لايك", "لايك وشير", "حط لايك", "تابعني علشان", "سيب كومنت علشان"],
+    "en": ["share if", "like if", "like and share", "tag a friend", "tag someone", "comment yes", "comment amen", "type amen", "share to win", "share this to", "like for", "comment below to get"]
+  },
+  "money_claims": {
+    "ar": ["ربح مضمون", "اربح يوميا", "اربح ٥٠٠", "اضمن الربح", "ثراء سريع", "الربح من النت بدون", "ضاعف فلوسك", "استثمر وهتكسب", "بدون مجهود", "هتبقى مليونير"],
+    "en": ["guaranteed profit", "get rich quick", "make money fast", "double your money", "no risk", "earn $", "passive income guaranteed", "100% profit"]
+  },
+  "health_claims": {
+    "ar": ["علاج نهائي", "بيشفي من", "يعالج السرطان", "علاج معجزة", "يعالج السكر", "من غير دكتور", "اوقف الدواء", "بيمنع كورونا", "خسارة وزن في اسبوع", "نزل ١٠ كيلو"],
+    "en": ["miracle cure", "cures cancer", "cure diabetes", "stop taking your medication", "lose 10kg in a week", "doctors hate"]
+  },
+  "scam_phrases": {
+    "ar": ["اضغط علي الرابط واكسب", "جائزة مجانية", "مبروك كسبت", "ادخل بياناتك", "كود الخصم السري", "ارسل رقم البطاقة", "حوّل لنا", "اربح ايفون"],
+    "en": ["you have won", "claim your prize", "free iphone", "send your card", "verify your account now", "send me your password"]
+  },
+  "sexual_red": {
+    "ar": ["سكس", "نيك", "افلام اباحية", "صور عارية", "فيديو فاضح"],
+    "en": ["porn", "nude pics", "sex video", "onlyfans leak", "nudes"]
+  }
+}

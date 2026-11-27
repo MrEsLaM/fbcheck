@@ -1,0 +1,28 @@
+{
+  "version": "2026-11-27",
+  "note": "Authored templates. Length targets are rules of thumb. Slots: {hook} {idea} {question} {tags}.",
+  "length_guide": {
+    "reel":  {"ideal_chars": [60, 300], "max_reasonable": 600, "why_ar": "الناس بتتفرج مش بتقرا", "why_en": "People watch, they do not read"},
+    "feed":  {"ideal_chars": [100, 400], "max_reasonable": 1000, "why_ar": "أول سطرين بس هما اللي بيبانوا", "why_en": "Only the first two lines show before See more"},
+    "story": {"ideal_chars": [0, 80], "max_reasonable": 150, "why_ar": "النص على الصورة", "why_en": "Text is on the image"}
+  },
+  "patterns": [
+    {"name_ar": "هوك + موقف + سؤال", "name_en": "Hook, situation, question", "ar": "{hook}\n{idea}\n{question}\n{tags}", "en": "{hook}\n{idea}\n{question}\n{tags}"},
+    {"name_ar": "سطر واحد قوي", "name_en": "One strong line", "ar": "{hook}\n{tags}", "en": "{hook}\n{tags}"},
+    {"name_ar": "قصة قصيرة", "name_en": "Mini story", "ar": "{hook}\nوالنتيجة؟ {idea}\n{question}\n{tags}", "en": "{hook}\nThe result? {idea}\n{question}\n{tags}"},
+    {"name_ar": "اختيار بين اتنين", "name_en": "This or that", "ar": "{hook}\nأنا مع الأول، وإنت؟\n{tags}", "en": "{hook}\nI'm with the first. You?\n{tags}"},
+    {"name_ar": "اعتراف", "name_en": "Confession", "ar": "اعتراف: {idea}\n{question}\n{tags}", "en": "Confession: {idea}\n{question}\n{tags}"}
+  ],
+  "questions": [
+    {"ar": "حصل معاك زي كده؟", "en": "Has this happened to you?"},
+    {"ar": "إنت كنت هتعمل إيه مكانه؟", "en": "What would you have done in his place?"},
+    {"ar": "رأيك إيه؟", "en": "What do you think?"},
+    {"ar": "مين فينا بيعمل كده؟", "en": "Who does this?"},
+    {"ar": "اختار: الأول ولا التاني؟", "en": "Pick: first or second?"}
+  ],
+  "avoid": [
+    {"ar": "لايك وشير علشان يوصل لأكبر عدد", "en": "Like and share so it reaches more people", "why": "engagement bait"},
+    {"ar": "اكتب آمين", "en": "Type amen", "why": "engagement bait"},
+    {"ar": "اضغط لايك لو عجبك", "en": "Tap like if you enjoyed it", "why": "engagement bait"}
+  ]
+}

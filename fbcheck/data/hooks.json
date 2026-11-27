@@ -1,0 +1,30 @@
+{
+  "version": "2026-11-27",
+  "note": "Authored templates by this project, not from Meta. Placeholders: {x} = your subject. Egyptian Arabic first.",
+  "generic": [
+    {"ar": "مراتي سألتني سؤال وأنا لحد دلوقتي بدور على إجابة…", "en": "My wife asked me one question and I'm still looking for the answer...", "style": "story"},
+    {"ar": "آخر مرة عملت كده كانت غلطة عمري.", "en": "The last time I did this was the mistake of my life.", "style": "story"},
+    {"ar": "{x}: مين فينا عدّى بالموقف ده؟", "en": "{x}: who here has been through this?", "style": "question"},
+    {"ar": "٣ حاجات محدش قالك عن {x}.", "en": "3 things nobody told you about {x}.", "style": "number"},
+    {"ar": "مش هتصدق اللي حصل لما جرّبت {x}.", "en": "You won't believe what happened when I tried {x}.", "style": "curiosity"},
+    {"ar": "لو بتعمل {x} بالطريقة دي، وقّف.", "en": "If you do {x} this way, stop.", "style": "warning"},
+    {"ar": "إيه رأيك: {x} صح ولا غلط؟", "en": "What do you think: is {x} right or wrong?", "style": "question"},
+    {"ar": "في ثانية واحدة هتفهم ليه {x} بيحصل.", "en": "In one second you'll see why {x} happens.", "style": "curiosity"},
+    {"ar": "اللي بيحصل لما {x}… ", "en": "What happens when {x}...", "style": "curiosity"},
+    {"ar": "اعترف: عملت {x} وندمت.", "en": "Confession: I did {x} and regretted it.", "style": "story"},
+    {"ar": "ده الفرق بين أول مرة وعاشر مرة في {x}.", "en": "The difference between the first time and the tenth time at {x}.", "style": "contrast"},
+    {"ar": "قبل ما تنام، شوف ده.", "en": "Before you sleep, watch this.", "style": "direct"},
+    {"ar": "تخيل إنك تصحى تلاقي {x}.", "en": "Imagine waking up to {x}.", "style": "imagine"},
+    {"ar": "السر اللي بيخلي {x} أسهل: ", "en": "The secret that makes {x} easier:", "style": "curiosity"},
+    {"ar": "حد غيري بيعمل كده في {x}؟", "en": "Does anyone else do this with {x}?", "style": "question"}
+  ],
+  "first_seconds_video": [
+    {"ar": "ابدأ بأغرب لقطة في الفيديو (من غير مقدمة)، وبعدين ارجع للبداية.", "en": "Open with the most surprising shot, no intro, then go back.", "seconds": "0-1"},
+    {"ar": "حط نص كبير في أول ثانية بيقول الفكرة في 5 كلمات.", "en": "Put big on-screen text in second one stating the idea in 5 words.", "seconds": "0-1"},
+    {"ar": "ابدأ بسؤال بصوت الشخصية وشها للكاميرا.", "en": "Start with a spoken question, face to camera.", "seconds": "0-2"},
+    {"ar": "قص أي سكوت أو تنفس في أول ثانيتين.", "en": "Cut any silence or breath in the first two seconds.", "seconds": "0-2"},
+    {"ar": "اعمل حركة مفاجئة (زوم أو قطع) في أول ثانية.", "en": "Add a sudden move (zoom or cut) in the first second.", "seconds": "0-1"},
+    {"ar": "قول النتيجة الأول وبعدين اشرح إزاي وصلت لها.", "en": "Show the result first, then explain how you got there.", "seconds": "0-3"},
+    {"ar": "ظهّر الترجمة من أول كلمة، لأن ناس كتير بتتفرج من غير صوت.", "en": "Show captions from the first word; many watch muted.", "seconds": "0-1"}
+  ]
+}

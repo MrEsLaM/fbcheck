@@ -1,0 +1,30 @@
+rules          Spam                                                       Jun 26, 2024       https://transparency.meta.com/policies/community-standards/spam
+llm_only       Coordinating Harm and Promoting Crime                      Sep 2, 2026        https://transparency.meta.com/policies/community-standards/coordinating-harm-promoting-crime
+llm_only       Dangerous Organizations and Individuals                    Mar 19, 2026       https://transparency.meta.com/policies/community-standards/dangerous-individuals-organizations
+rules          Prohibited Commercial Practices (fraud and scams)          Oct 29, 2026       https://transparency.meta.com/policies/community-standards/fraud-scams
+llm_only       Restricted Goods and Services                              Sep 10, 2026       https://transparency.meta.com/policies/community-standards/restricted-goods-services
+rules          Violence and Incitement                                    Sep 28, 2024       https://transparency.meta.com/policies/community-standards/violence-incitement
+llm_only       Adult Sexual Exploitation                                  Mar 4, 2026        https://transparency.meta.com/policies/community-standards/adult-sexual-exploitation
+rules          Bullying and Harassment                                    Oct 29, 2026       https://transparency.meta.com/policies/community-standards/bullying-harassment
+not_checkable  Child Sexual Exploitation, Abuse, and Nudity               Jul 31, 2025       https://transparency.meta.com/policies/community-standards/child-sexual-exploitation-abuse-nudity
+llm_only       Human Exploitation                                         Sep 19, 2025       https://transparency.meta.com/policies/community-standards/human-exploitation
+llm_only       Suicide and Self-Injury                                    Oct 29, 2026       https://transparency.meta.com/policies/community-standards/suicide-self-injury
+rules          Adult Nudity and Sexual Activity                           Aug 28, 2025       https://transparency.meta.com/policies/community-standards/adult-nudity-sexual-activity
+rules          Adult Sexual Solicitation and Sexually Explicit Language   May 14, 2025       https://transparency.meta.com/policies/community-standards/sexual-solicitation
+rules          Hateful Conduct                                            Jan 8, 2025        https://transparency.meta.com/policies/community-standards/hate-speech
+rules          Privacy Violations                                         Apr 30, 2026       https://transparency.meta.com/policies/community-standards/privacy-violations
+llm_only       Violent and Graphic Content                                Aug 28, 2026       https://transparency.meta.com/policies/community-standards/violent-graphic-content
+not_checkable  Account Integrity                                          May 28, 2026       https://transparency.meta.com/policies/community-standards/account-integrity
+not_checkable  Cybersecurity                                              Jun 26, 2025       https://transparency.meta.com/policies/community-standards/cybersecurity
+not_checkable  Inauthentic Behavior                                       Dec 11, 2025       https://transparency.meta.com/policies/community-standards/inauthentic-behavior
+not_checkable  Memorialization                                            Nov 23, 2022       https://transparency.meta.com/policies/community-standards/memorialization
+rules          Misinformation                                             Apr 7, 2025        https://transparency.meta.com/policies/community-standards/misinformation
+partial        Third-Party Intellectual Property Infringement             Aug 26, 2024       https://transparency.meta.com/policies/community-standards/third-party-intellectual-property-infringement
+llm_only       Additional Protection of Minors                            Nov 19, 2020       https://transparency.meta.com/policies/community-standards/additional-protection-minors
+rules          AI info labels                                             n/a                https://transparency.meta.com/en-us/governance/tracking-impact/labeling-ai-content
+partial        Originality and unoriginal content                         Jul 2025 (news)    https://www.theverge.com/news/707244/facebook-meta-stolen-reposted-content
+heuristic      Creator best practice (not a Meta rule)                    n/a                https://transparency.meta.com/policies
+rules          Format and quality guidance                                Nov 2026 (secondary) https://launchvideomaker.com/us/specs/facebook-reels/
+rules          Engagement Bait (ranking guideline)                        n/a                https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/
+missing        Content Monetization Policies                              not pinned         https://transparency.meta.com/policies
+missing        Recommendation guidelines (Feed ranking)                   not pinned         https://transparency.meta.com/policies
