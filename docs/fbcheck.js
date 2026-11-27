@@ -115,7 +115,7 @@
     function add(o) { o.category = 'best_practice'; o.policy = 'best_practice'; o.where = 'caption'; out.push(F(o)); }
     if (!cap) {
       add({id:'bp.no_caption', level:YELLOW, title_ar:'مفيش كابشن', title_en:'No caption',
-        detail_ar:'الكابشن بيساعد الفيسبوك يفهم الفيديو ويوصله للناس المناسبة.', detail_en:'A caption helps Facebook understand the video and reach the right people.',
+        detail_ar:'الكابشن بيساعد الفيسبوك يفهم المنشور ويوصله للناس المناسبة.', detail_en:'A caption helps Facebook understand the post and reach the right people.',
         fix_ar:'اكتب هوك في أول سطر + سطر أو اتنين.', fix_en:'Write a hook in the first line plus one or two lines.'});
       return out;
     }
@@ -126,8 +126,8 @@
       detail_en:'The first line is ' + len(first) + " characters. People see only the start before 'See more'.",
       fix_ar:'خلي الهوك في أول 90 حرف.', fix_en:'Keep the hook inside the first ~90 characters.'});
     else if (!looksLikeHook(first)) add({id:'bp.hook_weak', level:YELLOW, title_ar:'مفيش هوك واضح في أول سطر', title_en:'No clear hook in the first line',
-      detail_ar:'الهوك الجيد بيبدأ بسؤال أو رقم أو موقف بيشد الانتباه.', detail_en:'A good hook opens with a question, a number or a gripping situation.',
-      fix_ar:"ابدأ بسؤال أو موقف زي: 'مراتي سألتني...'.", fix_en:'Open with a question or a situation.'});
+      detail_ar:'الهوك الجيد غالبا بيبدأ بسؤال أو رقم أو موقف بيشد الانتباه. ده مجرد تلميح.', detail_en:'A good hook often opens with a question, a number or a gripping situation. This is only a hint.',
+      fix_ar:"ابدأ بأول سطر يشد الانتباه: سؤال أو رقم أو لحظة محددة من موضوع المنشور.", fix_en:'Open with a first line that grabs attention: a question, a number or a specific moment from your post.'});
     else out.push(F({id:'bp.hook_ok', level:GREEN, category:'best_practice', policy:'best_practice', where:'caption', title_ar:'الهوك موجود', title_en:'Hook present'}));
     if (n > 1000) add({id:'bp.caption_long', level:YELLOW, title_ar:'الكابشن طويل جدا', title_en:'Caption very long',
       detail_ar:n + ' حرف.', detail_en:n + ' characters.', fix_ar:'اختصره لـ 100-400 حرف (قاعدة صفحتك).', fix_en:'Trim to roughly 100-400 characters.'});
@@ -151,8 +151,8 @@
       fix_ar:'لينك واحد بس، والأفضل في أول كومنت.', fix_en:'Use one link, ideally in the first comment.'});
     if (!/[?؟]|ايه|إيه|رأيك|رايك|تفتكر|what|how|why|do you|would you/.test(normalize(cap)) && !/[?؟]/.test(cap))
       add({id:'bp.no_question', level:YELLOW, title_ar:'مفيش سؤال يفتح نقاش', title_en:'No discussion question',
-        detail_ar:'سؤال حقيقي بيزود الكومنتات الطبيعية (من غير طلب مباشر).', detail_en:'A genuine question tends to raise organic comments (without begging for them).',
-        fix_ar:'ختّم بسؤال من موقف الفيديو.', fix_en:'End with a question drawn from the video.'});
+        detail_ar:'سؤال حقيقي ممكن يزود الكومنتات الطبيعية (من غير طلب مباشر). اختياري.', detail_en:'A genuine question can raise organic comments (without begging for them). Optional.',
+        fix_ar:'لو مناسب، ختّم بسؤال مرتبط بموضوع المنشور.', fix_en:'If it fits, end with a question related to the topic of the post.'});
     return out;
   }
 
@@ -229,17 +229,20 @@
     opts = opts || {};
     var ar = lang === 'ar', Q = '"""';
     var place = opts.placement === 'feed' ? (ar ? 'منشور على الفيد' : 'feed post') : (ar ? 'ريلز / فيديو' : 'Reel / video');
-    var bad = result.items.filter(function (f) { return f.level !== GREEN; });
-    var found = bad.length ? bad.map(function (f) {
+    var core = result.items.filter(function (f) { return f.level !== GREEN && f.category !== 'best_practice'; });
+    var tipsL = result.items.filter(function (f) { return f.level !== GREEN && f.category === 'best_practice'; });
+    function line(f) {
       return '- [' + (f.level === RED ? (ar ? 'خطر' : 'RISK') : (ar ? 'انتبه' : 'CAUTION')) + '] ' + f['title_' + lang] +
         (f.evidence ? ' (' + f.evidence + ')' : '') + (f['fix_' + lang] ? ' | ' + (ar ? 'التعديل المقترح: ' : 'Suggested fix: ') + f['fix_' + lang] : '');
-    }).join('\n') : (ar ? '- مفيش ملاحظات من الفحص التلقائي.' : '- The automatic check found nothing.');
+    }
+    var found = core.length ? core.map(line).join('\n') : (ar ? '- مفيش مخالفات واضحة طلعت من الفحص التلقائي.' : '- The automatic check found no clear policy problems.');
+    var hints = tipsL.length ? tipsL.map(function (f) { return '- ' + f['title_' + lang]; }).join('\n') : (ar ? '- مفيش.' : '- None.');
     var L = [];
     if (ar) {
       L.push('انت خبير مراجعة محتوى فيسبوك وكاتب محتوى عربي. راجع الكابشن ده قبل النشر.', '', 'نوع المنشور: ' + place);
       if (opts.signature) L.push('الهاشتاج الثابت: ' + opts.signature);
       if (opts.ai) L.push('ملحوظة: المحتوى اتعمل بمساعدة الذكاء الاصطناعي.');
-      L.push('', 'الكابشن:', Q, caption, Q, '', 'نتيجة فحص تلقائي بسيط (قواعد كلمات وأنماط، مش فهم للمعنى، ممكن يكون غلط أو ناقص):', found, '', 'المطلوب:',
+      L.push('', 'الكابشن:', Q, caption, Q, '', 'نتيجة فحص تلقائي بسيط للسياسات (قواعد كلمات وأنماط، مش فهم للمعنى، ممكن يكون غلط أو ناقص):', found, '', 'تلميحات ضعيفة من قواعد عامة (مش مخالفات، تجاهلها لو مش مناسبة لموضوع الكابشن أو نوع المنشور):', hints, '', 'المطلوب:',
         '1. قول لي بصراحة لو في أي حاجة في الكابشن ممكن تخالف معايير مجتمع فيسبوك (مع ذكر اسم السياسة)، وقول لو الفحص التلقائي غلط في حاجة.',
         '2. قيّم الهوك في أول سطر والطول والوضوح والنبرة بالنسبة للجمهور.',
         '3. اكتب لي 3 نسخ محسّنة من الكابشن بنفس صوتي ولهجتي، من غير طلب لايك أو شير أو منشن.',
@@ -249,7 +252,7 @@
       L.push('You are a Facebook content reviewer and a copywriter. Review this caption before I publish it.', '', 'Post type: ' + place);
       if (opts.signature) L.push('Signature hashtag: ' + opts.signature);
       if (opts.ai) L.push('Note: AI tools were used to make this content.');
-      L.push('', 'Caption:', Q, caption, Q, '', 'Result of a simple automatic check (word and pattern rules, not real understanding; it can be wrong or incomplete):', found, '', 'What I need:',
+      L.push('', 'Caption:', Q, caption, Q, '', 'Result of a simple automatic policy check (word and pattern rules, not real understanding; it can be wrong or incomplete):', found, '', 'Weak hints from generic rules of thumb (not violations; ignore them if they do not fit the caption topic or post type):', hints, '', 'What I need:',
         '1. Tell me honestly if anything could break Facebook Community Standards (name the policy), and say if the automatic check got anything wrong.',
         '2. Judge the first-line hook, length, clarity and tone for the audience.',
         '3. Write 3 improved versions in my own voice and dialect, with no requests for likes, shares or tags.',

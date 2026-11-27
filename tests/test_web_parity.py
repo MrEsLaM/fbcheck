@@ -60,3 +60,22 @@ class WebBehavior(unittest.TestCase):
             self.assertIn("شير علشان تكسب", out)
             self.assertIn(marker, out)
             self.assertIn("Engagement bait" if lang == "en" else "طلب تفاعل", out)
+
+
+    def test_tip_wording_is_neutral(self):
+        out = self._run("const r=E.check('بتعرف اى شركه من خلال خدمتها',{placement:'feed'});console.log(JSON.stringify(r.items.filter(f=>f.category==='best_practice')))")
+        tips = json.loads(out)
+        text = " ".join(t["fix_ar"] + t["fix_en"] + t["detail_ar"] + t["detail_en"] for t in tips)
+        self.assertNotIn("مراتي", text)
+        self.assertNotIn("الفيديو", text)
+        self.assertNotIn("video", text.lower())
+
+    def test_prompt_separates_findings_from_weak_hints(self):
+        for lang, f_head, h_head in (("ar", "نتيجة فحص تلقائي بسيط للسياسات", "تلميحات ضعيفة"), ("en", "automatic policy check", "Weak hints")):
+            out = self._run(f"const c='شير علشان تكسب';const r=E.check(c,{{placement:'feed'}});console.log(E.buildPrompt(c,{{placement:'feed'}},r,'{lang}'))")
+            i_f, i_h = out.index(f_head), out.index(h_head)
+            self.assertLess(i_f, i_h)
+            policy_part, hint_part = out[i_f:i_h], out[i_h:]
+            self.assertIn("Engagement bait" if lang == "en" else "طلب تفاعل", policy_part)
+            self.assertNotIn("[انتبه]" if lang == "ar" else "[CAUTION]", hint_part.split("المطلوب" if lang == "ar" else "What I need")[0])
+            self.assertIn("هاشتاجات" if lang == "ar" else "hashtags", hint_part)

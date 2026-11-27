@@ -133,7 +133,7 @@ def best_practice_text_checks(caption: str, kind: str = "reel", require_hashtags
     cap = caption.strip()
     if not cap:
         add(id="bp.no_caption", level=YELLOW, title_ar="مفيش كابشن", title_en="No caption",
-            detail_ar="الكابشن بيساعد الفيسبوك يفهم الفيديو ويوصله للناس المناسبة.", detail_en="A caption helps Facebook understand the video and reach the right people.",
+            detail_ar="الكابشن بيساعد الفيسبوك يفهم المنشور ويوصله للناس المناسبة.", detail_en="A caption helps Facebook understand the post and reach the right people.",
             fix_ar="اكتب هوك في أول سطر + سطر أو اتنين.", fix_en="Write a hook in the first line plus one or two lines.")
         return out
     first = cap.splitlines()[0]
@@ -146,9 +146,9 @@ def best_practice_text_checks(caption: str, kind: str = "reel", require_hashtags
             fix_ar="خلي الهوك في أول 90 حرف.", fix_en="Keep the hook inside the first ~90 characters.")
     elif not _looks_like_hook(first):
         add(id="bp.hook_weak", level=YELLOW, title_ar="مفيش هوك واضح في أول سطر", title_en="No clear hook in the first line",
-            detail_ar="الهوك الجيد بيبدأ بسؤال أو رقم أو موقف بيشد الانتباه.",
-            detail_en="A good hook opens with a question, a number or a gripping situation.",
-            fix_ar="ابدأ بسؤال أو موقف زي: 'مراتي سألتني...'.", fix_en="Open with a question or a situation.")
+            detail_ar="الهوك الجيد غالبا بيبدأ بسؤال أو رقم أو موقف بيشد الانتباه. ده مجرد تلميح.",
+            detail_en="A good hook often opens with a question, a number or a gripping situation. This is only a hint.",
+            fix_ar="ابدأ بأول سطر يشد الانتباه: سؤال أو رقم أو لحظة محددة من موضوع المنشور.", fix_en="Open with a first line that grabs attention: a question, a number or a specific moment from your post.")
     else:
         out.append(Finding(id="bp.hook_ok", level=GREEN, category="best_practice", policy="best_practice", where="caption",
                            title_ar="الهوك موجود", title_en="Hook present"))
@@ -186,9 +186,9 @@ def best_practice_text_checks(caption: str, kind: str = "reel", require_hashtags
     if not re.search(r"[?؟]|ايه|إيه|رأيك|رايك|تفتكر|what|how|why|do you|would you", normalize(cap)) and \
             not re.search(r"[?؟]", cap):
         add(id="bp.no_question", level=YELLOW, title_ar="مفيش سؤال يفتح نقاش", title_en="No discussion question",
-            detail_ar="سؤال حقيقي بيزود الكومنتات الطبيعية (من غير طلب مباشر).",
-            detail_en="A genuine question tends to raise organic comments (without begging for them).",
-            fix_ar="ختّم بسؤال من موقف الفيديو.", fix_en="End with a question drawn from the video.")
+            detail_ar="سؤال حقيقي ممكن يزود الكومنتات الطبيعية (من غير طلب مباشر). اختياري.",
+            detail_en="A genuine question can raise organic comments (without begging for them). Optional.",
+            fix_ar="لو مناسب، ختّم بسؤال مرتبط بموضوع المنشور.", fix_en="If it fits, end with a question related to the topic of the post.")
     return out
 
 

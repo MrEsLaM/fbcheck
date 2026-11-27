@@ -69,6 +69,12 @@ class BestPractice(unittest.TestCase):
         self.assertIn("bp.caption_long", ids(T.best_practice_text_checks("؟" + "ا" * 1200 + " #a")))
         self.assertIn("bp.no_caption", ids(T.best_practice_text_checks("")))
 
+    def test_tip_wording_neutral(self):
+        for f in T.best_practice_text_checks("بتعرف اى شركه من خلال خدمتها", "feed"):
+            blob = f.fix_ar + f.fix_en + f.detail_ar + f.detail_en
+            self.assertNotIn("مراتي", blob)
+            self.assertNotIn("الفيديو", blob)
+
     def test_hook(self):
         self.assertIn("bp.hook_long", ids(T.best_practice_text_checks("ا" * 200 + " #a")))
         self.assertIn("bp.hook_ok", ids(T.best_practice_text_checks("مراتي سألتني سؤال غريب #a")))
