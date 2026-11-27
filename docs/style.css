@@ -31,3 +31,6 @@ h3{margin:20px 4px 8px;font-size:17px}
 .tags{direction:ltr;unicode-bidi:plaintext;font-weight:700;color:#4338ca}
 footer{font-size:12px;color:#6b7280;margin:18px 0}
 .priv{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+
+.tips{margin:14px 0}.tips summary{cursor:pointer;font-weight:700;padding:10px 14px;background:#fff;border-radius:12px;box-shadow:0 1px 4px #0001}
+.promptbox{margin-top:16px}.links a{color:#2563eb;font-size:14px}.links{margin-inline-start:8px}

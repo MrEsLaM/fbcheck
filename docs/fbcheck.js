@@ -209,19 +209,58 @@
     var items = policyTextChecks(caption || '', 'caption').concat(bestPracticeChecks(caption || '', opts.placement || 'reel', req), aiTextCheck(!!opts.ai, caption || ''));
     var seen = {}, uniq = [];
     items.forEach(function (f) { var k = f.id + '|' + f.where + '|' + f.evidence; if (!seen[k]) { seen[k] = 1; uniq.push(f); } });
-    var bad = uniq.filter(function (f) { return f.level !== GREEN; });
+    // The traffic light and counts reflect policy / AI-label findings only. Best-practice tips are shown separately.
+    var core = uniq.filter(function (f) { return f.category !== 'best_practice'; });
+    var bad = core.filter(function (f) { return f.level !== GREEN; });
     var level = bad.some(function (f) { return f.level === RED; }) ? RED : bad.length ? YELLOW : GREEN;
     var counts = {red: 0, yellow: 0, green: 0};
-    uniq.forEach(function (f) { counts[f.level]++; });
-    var sg = null;
-    if (uniq.some(function (f) { return ['bp.hook_weak', 'bp.hashtags_none', 'bp.no_caption', 'bp.hook_long'].indexOf(f.id) >= 0; }) || !caption)
-      sg = {hashtags: suggestHashtags(caption || '', opts.signature, 4), hooks: suggestHooks(caption || '', 4), first_seconds: firstSeconds(3)};
+    core.forEach(function (f) { counts[f.level]++; });
+    // Suggestions only when the caption clearly matches a topic (2+ keyword hits). No generic padding.
+    var sg = null, tp = detectTopics(caption || '');
+    if (tp.length && tp[0][1] >= 2) {
+      var tags = suggestHashtags(caption || '', opts.signature, 4);
+      sg = {topic: tp[0][0], hashtags: tags};
+    }
     uniq.sort(function (a, b) { return ORDER[a.level] - ORDER[b.level]; });
     return {level: level, counts: counts, items: uniq, suggestions: sg, pinned_on: PACK.pinned_on};
+  }
+  // Build a ready-to-paste prompt for ChatGPT / Claude / Gemini (text only; nothing is sent by this page).
+  function buildPrompt(caption, opts, result, lang) {
+    opts = opts || {};
+    var ar = lang === 'ar', Q = '"""';
+    var place = opts.placement === 'feed' ? (ar ? 'منشور على الفيد' : 'feed post') : (ar ? 'ريلز / فيديو' : 'Reel / video');
+    var bad = result.items.filter(function (f) { return f.level !== GREEN; });
+    var found = bad.length ? bad.map(function (f) {
+      return '- [' + (f.level === RED ? (ar ? 'خطر' : 'RISK') : (ar ? 'انتبه' : 'CAUTION')) + '] ' + f['title_' + lang] +
+        (f.evidence ? ' (' + f.evidence + ')' : '') + (f['fix_' + lang] ? ' | ' + (ar ? 'التعديل المقترح: ' : 'Suggested fix: ') + f['fix_' + lang] : '');
+    }).join('\n') : (ar ? '- مفيش ملاحظات من الفحص التلقائي.' : '- The automatic check found nothing.');
+    var L = [];
+    if (ar) {
+      L.push('انت خبير مراجعة محتوى فيسبوك وكاتب محتوى عربي. راجع الكابشن ده قبل النشر.', '', 'نوع المنشور: ' + place);
+      if (opts.signature) L.push('الهاشتاج الثابت: ' + opts.signature);
+      if (opts.ai) L.push('ملحوظة: المحتوى اتعمل بمساعدة الذكاء الاصطناعي.');
+      L.push('', 'الكابشن:', Q, caption, Q, '', 'نتيجة فحص تلقائي بسيط (قواعد كلمات وأنماط، مش فهم للمعنى، ممكن يكون غلط أو ناقص):', found, '', 'المطلوب:',
+        '1. قول لي بصراحة لو في أي حاجة في الكابشن ممكن تخالف معايير مجتمع فيسبوك (مع ذكر اسم السياسة)، وقول لو الفحص التلقائي غلط في حاجة.',
+        '2. قيّم الهوك في أول سطر والطول والوضوح والنبرة بالنسبة للجمهور.',
+        '3. اكتب لي 3 نسخ محسّنة من الكابشن بنفس صوتي ولهجتي، من غير طلب لايك أو شير أو منشن.',
+        '4. اقترح من 1 لـ 5 هاشتاجات مرتبطة فعلا بموضوع الكابشن (مش هاشتاجات عامة).',
+        '5. لو مش متأكد من قاعدة في سياسات فيسبوك قول إنك مش متأكد، وماتألفش قواعد. ده تقدير مش قرار من فيسبوك.');
+    } else {
+      L.push('You are a Facebook content reviewer and a copywriter. Review this caption before I publish it.', '', 'Post type: ' + place);
+      if (opts.signature) L.push('Signature hashtag: ' + opts.signature);
+      if (opts.ai) L.push('Note: AI tools were used to make this content.');
+      L.push('', 'Caption:', Q, caption, Q, '', 'Result of a simple automatic check (word and pattern rules, not real understanding; it can be wrong or incomplete):', found, '', 'What I need:',
+        '1. Tell me honestly if anything could break Facebook Community Standards (name the policy), and say if the automatic check got anything wrong.',
+        '2. Judge the first-line hook, length, clarity and tone for the audience.',
+        '3. Write 3 improved versions in my own voice and dialect, with no requests for likes, shares or tags.',
+        '4. Suggest 1 to 5 hashtags that actually match what the caption is about (nothing generic).',
+        '5. If you are unsure about a Facebook rule, say so and do not invent rules. This is an estimate, not a Facebook decision.');
+    }
+    return L.join('\n');
   }
   function sourceUrl(f) { return PACK.policies[f.policy].source_url; }
   function policyName(f, lang) { return PACK.policies[f.policy]['name_' + lang]; }
 
-  var api = {check: check, normalize: normalize, suggestHashtags: suggestHashtags, suggestHooks: suggestHooks, detectTopics: detectTopics, sourceUrl: sourceUrl, policyName: policyName, PACK: PACK};
+  var api = {buildPrompt: buildPrompt, check: check, normalize: normalize, suggestHashtags: suggestHashtags, suggestHooks: suggestHooks, detectTopics: detectTopics, sourceUrl: sourceUrl, policyName: policyName, PACK: PACK};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FBCheck = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -37,3 +37,26 @@ class Parity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class WebBehavior(unittest.TestCase):
+    def _run(self, code):
+        return subprocess.run(["node", "-e", "const E=require('./docs/fbcheck.js');" + code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+    def test_no_generic_suggestions_for_unmatched_topic(self):
+        out = self._run("const r=E.check('اشتريت من المتجر ده وفضل يتأخر ٣ اسابيع ومحدش بيرد عليا',{});console.log(JSON.stringify(r.suggestions))")
+        self.assertEqual(out.strip(), "null")
+
+    def test_topic_hashtags_only_when_matched(self):
+        out = self._run("const r=E.check('وصفة كشري مطعم',{signature:'#مطبخي'});console.log(JSON.stringify(r.suggestions))")
+        d = json.loads(out)
+        self.assertEqual(d["topic"], "food")
+        self.assertTrue(1 <= len(d["hashtags"]) <= 5 and d["hashtags"][0] == "#مطبخي")
+
+    def test_prompt_contains_caption_and_findings_both_langs(self):
+        for lang, marker in (("ar", "نتيجة فحص تلقائي"), ("en", "automatic check")):
+            out = self._run(f"const c='شير علشان تكسب';const r=E.check(c,{{}});console.log(E.buildPrompt(c,{{}},r,'{lang}'))")
+            self.assertIn("شير علشان تكسب", out)
+            self.assertIn(marker, out)
+            self.assertIn("Engagement bait" if lang == "en" else "طلب تفاعل", out)
