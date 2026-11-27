@@ -38,7 +38,16 @@ def _sub(argv):
     return 0
 
 
+def _utf8():
+    for st in (sys.stdout, sys.stderr):
+        try:
+            st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
 def main(argv=None):
+    _utf8()
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] in ("suggest", "kb", "coverage"):
         return _sub(argv)
@@ -56,6 +65,7 @@ def main(argv=None):
     ap.add_argument("--out", "-o", help="output folder for report.json/html/png")
     ap.add_argument("--png", action="store_true", help="also render report.png (needs Chrome)")
     ap.add_argument("--json", action="store_true", help="print JSON to stdout")
+    ap.add_argument("--open", action="store_true", help="open the HTML report in your browser (needs --out)")
     ap.add_argument("--version", action="version", version=__version__)
     a = ap.parse_args(argv)
     if not a.media and not a.caption:
@@ -71,6 +81,9 @@ def main(argv=None):
         (out / "report.json").write_text(rep.to_json(), encoding="utf-8")
         (out / "report.ar.html").write_text(to_html(rep, "ar"), encoding="utf-8")
         (out / "report.en.html").write_text(to_html(rep, "en"), encoding="utf-8")
+        if a.open:
+            import webbrowser
+            webbrowser.open((out / f"report.{a.lang}.html").resolve().as_uri())
         if a.png:
             render_png(out / f"report.{a.lang}.html", out / f"report.{a.lang}.png")
     return {"green": 0, "yellow": 1, "red": 2}[rep.level]
