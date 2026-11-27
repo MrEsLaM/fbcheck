@@ -34,6 +34,16 @@ Exit code: 0 green, 1 yellow, 2 red. Output: terminal text, `report.json`, `repo
 
 Transcripts in `.srt` get findings with timecodes.
 
+## Web page (no install)
+
+`docs/index.html` is a static page that runs the text checks in the browser. Arabic and English UI, language picked from the browser, with a toggle. Paste a caption, optionally a signature hashtag, and get the same traffic-light card with fixes and Meta links. Nothing leaves the browser.
+
+Limits: text only. No image or video understanding in the browser; use the Python tool for media. No originality history check.
+
+Publish for free with GitHub Pages: repository Settings > Pages > Source: "Deploy from a branch" > Branch `main`, folder `/docs` > Save. The page appears at `https://<user>.github.io/<repo>/`.
+
+One source of truth: the web page reads `docs/data.js`, generated from `fbcheck/data/*.json`. After editing any JSON run `python tools/build_web.py` and commit `docs/data.js`. `tests/test_web_parity.py` fails if the JS engine and the Python engine disagree, or if `data.js` is stale (needs Node to run the parity part).
+
 ## Honest limits
 
 - It cannot see images or video content on its own. Nudity, graphic violence, minors, dangerous organizations and similar areas need a vision model. Without `--llm claude` those areas are listed as not checked. For child safety, never build or run your own classifier; use the platform tools.

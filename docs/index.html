@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فاحص ما قبل النشر لفيسبوك | fbcheck</title>
+<meta name="description" content="Free pre-publish caption checker for Facebook. Arabic and English. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="t_title"></h1>
+    <button class="lang" id="langBtn" type="button"></button>
+  </header>
+  <p class="sub" id="t_sub"></p>
+  <div class="priv" id="t_priv"></div>
+  <div class="box">
+    <label for="cap" id="t_cap"></label>
+    <textarea id="cap" dir="auto"></textarea>
+    <div class="count" id="count"></div>
+    <div class="row">
+      <div><label for="sig" id="t_sig"></label><input type="text" id="sig" dir="auto"></div>
+      <div><label for="place" id="t_place"></label>
+        <select id="place"><option value="reel" id="o_reel"></option><option value="feed" id="o_feed"></option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="ai"><span id="t_ai"></span></label>
+    <button class="go" id="go" type="button"></button>
+  </div>
+  <div id="result"></div>
+  <footer id="t_foot"></footer>
+</div>
+<script src="data.js"></script>
+<script src="fbcheck.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
